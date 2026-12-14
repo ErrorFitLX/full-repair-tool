@@ -149,7 +149,7 @@ public static class FullRepairUiCore
     }
 }
 
-[BepInPlugin("com.lsxj.fullrepairuicore", "FullRepairUiCore", "1.2.3")]
+[BepInPlugin("com.lsxj.fullrepairtool.uicore", "ErrorFitLX-FullRepairUiCore", "1.2.3")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static BepInEx.Logging.ManualLogSource Log;

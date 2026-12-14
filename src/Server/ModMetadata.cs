@@ -5,7 +5,7 @@ namespace FullRepairTool;
 public sealed class ModMetadata : IModMetadata
 {
     public string ModGuid { get; init; } = "com.lsxj.fullrepairtool";
-    public string Name { get; init; } = "Full Repair Tool";
+    public string Name { get; init; } = "FullRepairTool";
     public string Author { get; init; } = "LSXJ";
     public List<string> Contributors { get; init; } = new();
     public SemanticVersioning.Version Version { get; init; } = new("1.2.3", false);

@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace FullRepairTool.Client;
 
-[BepInPlugin("com.lsxj.fullrepairtool.client", "FullRepairTool.Client", "1.2.3")]
+[BepInPlugin("com.lsxj.fullrepairtool", "ErrorFitLX-FullRepairTool", "1.2.3")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static BepInEx.Logging.ManualLogSource Log;
