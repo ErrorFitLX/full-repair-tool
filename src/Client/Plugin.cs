@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace FullRepairTool.Client;
 
-[BepInPlugin("com.lsxj.fullrepairtool", "ErrorFitLX-FullRepairTool", "1.2.3")]
+[BepInPlugin("com.lsxj.fullrepairtool", "ErrorFitLX-FullRepairTool", "1.2.4")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static BepInEx.Logging.ManualLogSource Log;
@@ -65,13 +65,20 @@ public sealed class Plugin : BaseUnityPlugin
             Logger.LogError($"Harmony patch failed: {ex}");
         }
 
-        Logger.LogInfo("FullRepairTool.Client loaded (v1.2.3, F8 + sound + notification + repair mark + kit cost).");
+        Logger.LogInfo("FullRepairTool.Client loaded (v1.2.4, F8 + sound + notification + repair mark + kit cost).");
     }
 
     private void Update()
     {
         if (_hotkey == null || !_hotkey.Value.IsDown())
         {
+            return;
+        }
+
+        if (InGameStatus.InRaid)
+        {
+            Logger.LogWarning("F8 refused: not available in raid (stash only).");
+            ShowErrorNotification(IsChinese() ? "战局中无法使用" : "not available in raid");
             return;
         }
 
@@ -207,6 +214,8 @@ public sealed class Plugin : BaseUnityPlugin
                 return zh ? "档案未加载" : "profile not loaded";
             case "nothing_to_repair":
                 return zh ? "该物品没有可修复的耐久" : "this item has no repairable durability";
+            case "in_raid":
+                return zh ? "战局中无法使用" : "not available in raid";
             default:
                 return code;
         }

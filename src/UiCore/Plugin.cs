@@ -6,6 +6,8 @@ using System.Reflection;
 using System.Threading.Tasks;
 using BepInEx;
 using BepInEx.Configuration;
+using ChatShared;
+using Comfort.Common;
 using EFT;
 using EFT.InventoryLogic;
 using EFT.UI;
@@ -16,6 +18,7 @@ namespace FullRepairUiCore;
 public static class FullRepairUiCore
 {
     private static readonly Dictionary<string, Action<Item>> Refreshers = new();
+    public static volatile bool PendingBadgeRefresh;
 
     public static void RegisterRefresher(string id, Action<Item> refresher)
     {
@@ -118,6 +121,7 @@ public static class FullRepairUiCore
                 else
                 {
                     Plugin.Log?.LogInfo("ReloadProfile: backend recreated, profile reloaded.");
+                    PendingBadgeRefresh = true;
                     ClearMainModRepairMarks();
                 }
             });
@@ -149,7 +153,7 @@ public static class FullRepairUiCore
     }
 }
 
-[BepInPlugin("com.lsxj.fullrepairtool.uicore", "ErrorFitLX-FullRepairUiCore", "1.2.3")]
+[BepInPlugin("com.lsxj.fullrepairtool.uicore", "ErrorFitLX-FullRepairUiCore", "1.2.4")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static BepInEx.Logging.ManualLogSource Log;
@@ -163,7 +167,7 @@ public sealed class Plugin : BaseUnityPlugin
             "Recreate the backend with the cached token and reload the profile in-process.");
         _refreshHotkey = Config.Bind("Hotkeys", "RefreshSelected", new KeyboardShortcut(KeyCode.F10),
             "Refresh the currently selected item's InfoWindow only (lightweight, partial).");
-        Logger.LogInfo("FullRepairUiCore loaded (v1.2.3, F9=backend/profile reload, F10=item window refresh).");
+        Logger.LogInfo("FullRepairUiCore loaded (v1.2.4, F9=backend/profile reload, F10=item window refresh).");
     }
 
     private void Update()
@@ -178,6 +182,77 @@ public sealed class Plugin : BaseUnityPlugin
             var item = CurrentItem.Get();
             Logger.LogInfo(item == null ? "F10: no selected item." : $"F10 refresh: {item.Id}");
             FullRepairUiCore.RefreshItem(item);
+        }
+
+        if (FullRepairUiCore.PendingBadgeRefresh)
+        {
+            FullRepairUiCore.PendingBadgeRefresh = false;
+            if (!_badgeWatcherStarted)
+            {
+                _badgeWatcherStarted = true;
+                StartCoroutine(BadgeRefreshRoutine());
+            }
+        }
+    }
+
+    private bool _badgeWatcherStarted;
+
+    private IEnumerator BadgeRefreshRoutine()
+    {
+        // F9 recreates the backend/UI, but the task bar's unread counters are not
+        // recomputed (the "Messages" badge stays empty although the messages are
+        // still unread). Wait for the menu to settle, then recalc the counters.
+        yield return new WaitForSecondsRealtime(4f);
+        RefreshTaskBarBadges();
+
+        // After the reload the per-dialogue unread counters keep changing but the
+        // task bar no longer picks them up (its old SocialNetwork subscription is
+        // gone). Keep the task bar counters in sync with the dialogue counters.
+        while (true)
+        {
+            yield return new WaitForSecondsRealtime(1f);
+            RefreshTaskBarBadges();
+        }
+    }
+
+    private void RefreshTaskBarBadges()
+    {
+        try
+        {
+            var preloader = MonoBehaviourSingleton<PreloaderUI>.Instance;
+            var bar = preloader != null ? preloader.MenuTaskBar : null;
+            if (bar == null)
+            {
+                return;
+            }
+
+            var social = typeof(MenuTaskBar).GetField("_social", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(bar) as SocialNetwork;
+            if (social != null)
+            {
+                var sumNew = 0;
+                var sumAtt = 0;
+                foreach (var dialogue in social.Dialogues)
+                {
+                    sumNew += dialogue.New;
+                    sumAtt += dialogue.AttachmentsNew;
+                }
+
+                if (bar.NewMessagesCount != sumNew || bar.NewAttachmentsMessagesCount != sumAtt)
+                {
+                    bar.SetNewMessagesCount();
+                }
+            }
+
+            var handbook = typeof(MenuTaskBar).GetField("_handbook", BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(bar);
+            if (handbook != null)
+            {
+                var refreshHandbook = typeof(MenuTaskBar).GetMethod("method_16", BindingFlags.Instance | BindingFlags.NonPublic);
+                refreshHandbook?.Invoke(bar, null);
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.LogWarning($"Task bar badge refresh failed: {ex.Message}");
         }
     }
 

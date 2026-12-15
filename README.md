@@ -68,9 +68,9 @@ BepInEx config (F1 menu): `Feedback/PlayRepairSound`, `Feedback/ShowRepairNotifi
 ## Compatibility
 
 - SPT 4.1.6
-- FullRepairTool.Client 1.2.3
-- FullRepairUiCore 1.2.3
-- Server mod 1.2.3
+- FullRepairTool.Client 1.2.4
+- FullRepairUiCore 1.2.4
+- Server mod 1.2.4
 
 ## Notes
 
@@ -80,6 +80,20 @@ BepInEx config (F1 menu): `Feedback/PlayRepairSound`, `Feedback/ShowRepairNotifi
   operations to keep the latest stash layout.
 - If F9 ever hangs, close the game and remove `BepInEx/plugins/FullRepairUiCore.dll`;
   F8 keeps working.
+
+## Changelog
+
+### 1.2.4
+
+- Fixed: after F9 the unread counters on the bottom task bar (Messages / Handbook
+  badges) were empty until the next game restart. The counters are now recalculated
+  after the in-process reload and kept in sync with the dialogue counters.
+- Tested with the cleaned SPT 4.1.6 mod set.
+- F8 is now refused while in a raid: the mod only works in the stash/hideout menus.
+
+### 1.2.3
+
+- First public release.
 
 ## License
 

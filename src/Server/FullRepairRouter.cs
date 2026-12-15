@@ -49,6 +49,12 @@ public sealed class FullRepairRouter : StaticRouter
             return Error("missing item id");
         }
 
+        var savedProfile = saveServer.GetProfile(sessionId);
+        if (savedProfile?.InraidData != null && !string.IsNullOrEmpty(savedProfile.InraidData.Location))
+        {
+            return Error("in_raid");
+        }
+
         var pmc = profileHelper.GetPmcProfile(sessionId);
         if (pmc?.Inventory?.Items == null)
         {
