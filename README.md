@@ -88,7 +88,7 @@ BepInEx config (F1 menu): `Feedback/PlayRepairSound`, `Feedback/ShowRepairNotifi
 - Fixed: after F9 the unread counters on the bottom task bar (Messages / Handbook
   badges) were empty until the next game restart. The counters are now recalculated
   after the in-process reload and kept in sync with the dialogue counters.
-- Tested with the cleaned SPT 4.1.6 mod set.
+- Mod compatibility has been tested.
 - F8 is now refused while in a raid: the mod only works in the stash/hideout menus.
 
 ### 1.2.3
