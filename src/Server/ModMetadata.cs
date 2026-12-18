@@ -8,7 +8,7 @@ public sealed class ModMetadata : IModMetadata
     public string Name { get; init; } = "FullRepairTool";
     public string Author { get; init; } = "LSXJ";
     public List<string> Contributors { get; init; } = new();
-    public SemanticVersioning.Version Version { get; init; } = new("1.2.4", false);
+    public SemanticVersioning.Version Version { get; init; } = new("1.2.5", false);
     public SemanticVersioning.Range SptVersion { get; init; } = new("~4.1.6", false);
     public bool HasPrepatcher { get; init; } = false;
     public List<string> Incompatibilities { get; init; } = new();

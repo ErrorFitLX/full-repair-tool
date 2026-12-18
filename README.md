@@ -21,6 +21,8 @@ visible immediately - no game restart, no Launcher restart.
 - No fake repairs: items without durability (containers, medkits, weapon mods, cosmetic
   masks/caps) are rejected with a clear message.
 - Localization: notifications follow the game language (Chinese / English).
+- UI Fixes compatibility: use F9 together with UI Fixes without stale weapon presets
+  breaking the preset screen. Vanilla behavior is unchanged without UI Fixes.
 
 ## Repository layout
 
@@ -62,15 +64,16 @@ Copy the built DLLs into your SPT installation:
 - **F9** - reload the profile / UI in-process.
 - **F10** - legacy fallback: refresh only the selected item's info window.
 
-BepInEx config (F1 menu): `Feedback/PlayRepairSound`, `Feedback/ShowRepairNotification`,
+BepInEx config (F12 menu): `Feedback/PlayRepairSound`, `Feedback/ShowRepairNotification`,
 `Feedback/ShowRepairMark`, `Cost/CostRatioPercent` (10-200).
 
 ## Compatibility
 
 - SPT 4.1.6
-- FullRepairTool.Client 1.2.4
-- FullRepairUiCore 1.2.4
-- Server mod 1.2.4
+- FullRepairTool.Client 1.2.5
+- FullRepairUiCore 1.2.5
+- Server mod 1.2.5
+- UI Fixes 6.0.4 compatibility
 
 ## Notes
 
@@ -82,6 +85,13 @@ BepInEx config (F1 menu): `Feedback/PlayRepairSound`, `Feedback/ShowRepairNotifi
   F8 keeps working.
 
 ## Changelog
+
+### 1.2.5
+
+- Compatibility with the UI Fixes mod. If UI Fixes is installed, opening the weapon
+  presets screen after using the F9 refresh could show an error, an empty list, or
+  freeze. The preset screen now filters stale entries safely and refreshes when the
+  stock-presets setting changes. Vanilla behavior is unaffected without UI Fixes.
 
 ### 1.2.4
 

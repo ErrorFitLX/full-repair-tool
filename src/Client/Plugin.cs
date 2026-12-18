@@ -14,7 +14,7 @@ using UnityEngine;
 
 namespace FullRepairTool.Client;
 
-[BepInPlugin("com.lsxj.fullrepairtool", "ErrorFitLX-FullRepairTool", "1.2.4")]
+[BepInPlugin("com.lsxj.fullrepairtool", "ErrorFitLX-FullRepairTool", "1.2.5")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static BepInEx.Logging.ManualLogSource Log;
@@ -65,7 +65,7 @@ public sealed class Plugin : BaseUnityPlugin
             Logger.LogError($"Harmony patch failed: {ex}");
         }
 
-        Logger.LogInfo("FullRepairTool.Client loaded (v1.2.4, F8 + sound + notification + repair mark + kit cost).");
+        Logger.LogInfo("FullRepairTool.Client loaded (v1.2.5, F8 + sound + notification + repair mark + kit cost).");
     }
 
     private void Update()

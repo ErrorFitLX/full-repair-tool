@@ -153,7 +153,7 @@ public static class FullRepairUiCore
     }
 }
 
-[BepInPlugin("com.lsxj.fullrepairtool.uicore", "ErrorFitLX-FullRepairUiCore", "1.2.4")]
+[BepInPlugin("com.lsxj.fullrepairtool.uicore", "ErrorFitLX-FullRepairUiCore", "1.2.5")]
 public sealed class Plugin : BaseUnityPlugin
 {
     internal static BepInEx.Logging.ManualLogSource Log;
@@ -167,11 +167,14 @@ public sealed class Plugin : BaseUnityPlugin
             "Recreate the backend with the cached token and reload the profile in-process.");
         _refreshHotkey = Config.Bind("Hotkeys", "RefreshSelected", new KeyboardShortcut(KeyCode.F10),
             "Refresh the currently selected item's InfoWindow only (lightweight, partial).");
-        Logger.LogInfo("FullRepairUiCore loaded (v1.2.4, F9=backend/profile reload, F10=item window refresh).");
+        Logger.LogInfo("FullRepairUiCore loaded (v1.2.5, F9=backend/profile reload, F10=item window refresh).");
+        UIFixesCompat.Init();
     }
 
     private void Update()
     {
+        UIFixesCompat.Tick();
+
         if (_reloadHotkey != null && _reloadHotkey.Value.IsDown())
         {
             StartCoroutine(ReloadRoutine());
