@@ -1,6 +1,13 @@
+# Build outputs
 bin/
 obj/
+
+# IDE
 .vs/
 *.user
 *.suo
 .vscode/
+
+# OS
+Thumbs.db
+Desktop.ini
